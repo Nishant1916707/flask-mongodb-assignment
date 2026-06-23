@@ -1,0 +1,5 @@
+[
+  {"id": 1, "name": "Kumar Nishant", "course": "AWS Cloud & Linux", "year": 2026},
+  {"id": 2, "name": "Rahul Sharma",  "course": "Python & Flask",    "year": 2026},
+  {"id": 3, "name": "Priya Singh",   "course": "DevOps & Docker",   "year": 2026}
+]

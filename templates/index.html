@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Student Registration | TuteDude</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Segoe UI', sans-serif; background: linear-gradient(135deg, #1F4E79, #2E75B6); min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .container { background: #fff; border-radius: 16px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); padding: 40px 48px; width: 100%; max-width: 500px; }
+    .logo { text-align: center; margin-bottom: 24px; }
+    .logo h1 { color: #1F4E79; font-size: 26px; font-weight: 700; }
+    .logo p { color: #666; font-size: 14px; }
+    hr { border: none; border-top: 2px solid #D6E4F0; margin: 20px 0; }
+    .form-group { margin-bottom: 18px; }
+    label { display: block; font-weight: 600; color: #1F4E79; margin-bottom: 6px; font-size: 14px; }
+    input, select { width: 100%; padding: 12px 16px; border: 2px solid #D6E4F0; border-radius: 8px; font-size: 15px; outline: none; }
+    input:focus, select:focus { border-color: #2E75B6; }
+    .btn { width: 100%; padding: 14px; background: linear-gradient(135deg, #1F4E79, #2E75B6); color: #fff; border: none; border-radius: 8px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    .error-box { background: #FFF0F0; border: 1.5px solid #FF4444; border-radius: 8px; padding: 12px 16px; margin-bottom: 18px; color: #CC0000; font-size: 14px; }
+    .api-link { text-align: center; margin-top: 20px; font-size: 13px; }
+    .api-link a { color: #2E75B6; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="logo">
+      <h1>TuteDude</h1>
+      <p>AWS Cloud & Linux Programme — Student Registration</p>
+    </div>
+    <hr/>
+    {% if error %}<div class="error-box">{{ error }}</div>{% endif %}
+    <form action="/submit" method="POST">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your full name" required/>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="Enter your email" required/>
+      </div>
+      <div class="form-group">
+        <label>Course</label>
+        <select name="course" required>
+          <option value="" disabled selected>Select a course</option>
+          <option value="AWS Cloud & Linux">AWS Cloud & Linux</option>
+          <option value="Python & Flask">Python & Flask</option>
+          <option value="DevOps & Docker">DevOps & Docker</option>
+          <option value="Full Stack Development">Full Stack Development</option>
+        </select>
+      </div>
+      <button type="submit" class="btn">Submit Registration</button>
+    </form>
+    <div class="api-link"><a href="/api" target="_blank">View API Data /api</a></div>
+  </div>
+</body>
+</html>
